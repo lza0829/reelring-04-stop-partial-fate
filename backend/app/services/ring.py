@@ -39,8 +39,10 @@ def _next_seq(conn, camera_id: int) -> int:
 def alloc_slot(conn, camera_id: int) -> int:
     card = card_for(conn, camera_id)
     rule = rules(conn)
+    # 只要段还占着物理槽（在写/已封口/停录收成的空洞），槽位就不能被新段复用；
+    # 只有被覆盖（state='已覆盖'）的旧段让出槽位。
     occupied = conn.execute(
-        "SELECT slot_no FROM segments WHERE camera_id=? AND state IN ('写入中','已封口')",
+        "SELECT slot_no FROM segments WHERE camera_id=? AND state IN ('写入中','已封口','空洞')",
         (camera_id,),
     ).fetchall()
     used = {int(r["slot_no"]) for r in occupied}
@@ -70,6 +72,7 @@ def start_rec(conn, camera_id: int):
 
 
 def stop_rec(conn, camera_id: int):
+    # 旧的简单停录保留给潜在调用；按停收口的完整编排见 app.services.stop.stop_camera。
     camera(conn, camera_id)
     conn.execute("UPDATE cameras SET rec_state='停录' WHERE id=?", (camera_id,))
     return row_dict(camera(conn, camera_id))
@@ -150,6 +153,9 @@ def ring_face(conn, camera_id: int):
                 "frames": s["frames"] if s else 0,
                 "index_state": s["index_state"] if s else None,
                 "segment_id": s["id"] if s else None,
+                "closure_attitude": s["closure_attitude"] if s is not None and "closure_attitude" in s.keys() else None,
+                "closure_note": s["closure_note"] if s is not None and "closure_note" in s.keys() else None,
+                "stopped_at": s["stopped_at"] if s is not None and "stopped_at" in s.keys() else None,
             }
         )
     return {

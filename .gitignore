@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+.npm-cache/
+
+# Runtime data (sqlite) and script runs
+data/
+stop-scripts/runs/
+stop-scripts/results/*.log
+
+# OS
+.DS_Store

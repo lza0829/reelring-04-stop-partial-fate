@@ -8,15 +8,17 @@ import IndexLines from "./pages/IndexLines";
 import Power from "./pages/Power";
 import CardFace from "./pages/CardFace";
 import Rules from "./pages/Rules";
+import Receipts from "./pages/Receipts";
 
 const links = [
   ["/", "环面"],
   ["/cams", "机位"],
   ["/ingest", "采集"],
-  ["/segments", "片段"],
-  ["/index", "索引"],
-  ["/power", "掉电"],
+  ["/segments", "片段册"],
+  ["/index", "索引行"],
   ["/card", "卡面"],
+  ["/receipts", "回执"],
+  ["/power", "掉电"],
   ["/rules", "环规"],
 ];
 
@@ -37,8 +39,9 @@ export default function App() {
           <Route path="/ingest" element={<Ingest />} />
           <Route path="/segments" element={<Segments />} />
           <Route path="/index" element={<IndexLines />} />
-          <Route path="/power" element={<Power />} />
           <Route path="/card" element={<CardFace />} />
+          <Route path="/receipts" element={<Receipts />} />
+          <Route path="/power" element={<Power />} />
           <Route path="/rules" element={<Rules />} />
         </Routes>
       </main>

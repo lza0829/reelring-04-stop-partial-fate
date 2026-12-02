@@ -21,7 +21,34 @@ def cards():
                FROM media_cards m JOIN cameras c ON c.id=m.camera_id
                ORDER BY m.id"""
         ).fetchall()
-        return [row_dict(r) for r in rows]
+        out = []
+        for r in rows:
+            item = row_dict(r)
+            cid = int(r["camera_id"])
+            # 这次被停的槽：该卡所有「半截收口」回执（最新在前），带槽/帧/话术。
+            stopped = conn.execute(
+                """SELECT rp.id AS receipt_id, rp.sentence, rp.attitude, rp.kind,
+                          rp.frames AS receipt_frames, rp.at,
+                          s.id AS segment_id, s.seq, s.slot_no, s.frames AS frames,
+                          s.state AS seg_state, s.index_state
+                   FROM stop_receipts rp
+                   LEFT JOIN segments s ON s.id = rp.segment_id
+                   WHERE rp.camera_id=? AND rp.kind='半截收口'
+                   ORDER BY rp.id DESC LIMIT 8""",
+                (cid,),
+            ).fetchall()
+            item["stopped"] = [row_dict(x) for x in stopped]
+            # 仍在录的槽：当前 state='写入中' 的段。
+            recording = conn.execute(
+                """SELECT id, slot_no, seq, frames, state, index_state
+                   FROM segments
+                   WHERE camera_id=? AND state='写入中'
+                   ORDER BY id DESC""",
+                (cid,),
+            ).fetchall()
+            item["recording_slots"] = [row_dict(x) for x in recording]
+            out.append(item)
+        return out
 
 
 class RuleIn(BaseModel):

@@ -20,6 +20,8 @@ export default function Ingest() {
       const seg = await api("/采集/送帧", { method: "POST", body: JSON.stringify({ camera_id: cid }) });
       setLast(seg);
     } catch (e) {
+      // 被拒（如已停录）时不显示成功回执面板，错误条给出后端原因。
+      setLast(null);
       setErr(e.message);
     }
   };
@@ -28,16 +30,22 @@ export default function Ingest() {
     <section className="sheet">
       <h2>采集</h2>
       <div className="form-line">
-        <select value={cid} onChange={(e) => setCid(Number(e.target.value))}>
+        <select
+          data-testid="ingest-cam-select"
+          value={cid}
+          onChange={(e) => setCid(Number(e.target.value))}
+        >
           {cams.map((c) => (
             <option key={c.id} value={c.id}>{c.name} · {c.rec_state}</option>
           ))}
         </select>
-        <button onClick={push}>送入一帧</button>
+        <button data-testid="push-btn" onClick={push}>送入一帧</button>
       </div>
-      {err && <p className="err">{err}</p>}
+      {err && (
+        <p className="err" data-testid="ingest-error" role="alert">{err}</p>
+      )}
       {last && (
-        <p>
+        <p className="ingest-last" data-testid="ingest-last">
           片段 {last.seq} 槽 {last.slot_no} · 已写 {last.frames} 帧 ·
           <span className={`tag tag-${last.state}`}>{last.state}</span>
           <span className={`tag tag-${last.index_state}`}>{last.index_state}</span>

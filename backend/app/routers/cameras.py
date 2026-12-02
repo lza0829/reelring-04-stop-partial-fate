@@ -50,10 +50,13 @@ def start(camera_id: int):
 
 @router.post("/机位/{camera_id}/停录")
 def stop(camera_id: int):
-    from app.services.ring import stop_rec
+    from app.services.stop import StopInterrupted, stop_camera
 
-    with db() as conn:
-        return stop_rec(conn, camera_id)
+    try:
+        return stop_camera(camera_id)
+    except StopInterrupted as e:
+        # 接缝掐断且已补偿回滚：把回滚说明返回给页面错误条。
+        raise HTTPException(status_code=500, detail=e.message)
 
 
 @router.post("/机位/{camera_id}/撤机")

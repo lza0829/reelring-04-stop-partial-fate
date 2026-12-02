@@ -189,6 +189,136 @@ th { color: var(--muted); font-weight: 700; }
 .tag-未提交 { background: #fff; border: 1px dashed var(--magenta); color: var(--magenta-deep); }
 .tag-已提交 { background: var(--lime); }
 .tag-作废 { color: var(--muted); }
+.hint { color: var(--muted); font-size: 0.86rem; line-height: 1.5; margin: 0 0 0.7rem; }
+.hint b { color: var(--ink); }
+
+/* ---- 停录回执横幅（机位页） ---- */
+.stop-banner {
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--lime);
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  margin: 0 0 0.8rem;
+  box-shadow: 0 2px 0 rgba(28, 25, 22, 0.08);
+}
+.stop-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.stop-banner-meta { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+.stop-sentence {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  font-weight: 600;
+}
+
+/* ---- 收口话术单元格：三处页面必须逐字同句 ---- */
+.sentence-cell {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 30rem;
+  min-width: 16rem;
+}
+
+/* ---- 圆盘槽状态色（与脚本断言的 computed backgroundColor 严格一致） ---- */
+.slot-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 72px;
+  margin-left: -36px;
+  margin-top: -18px;
+  line-height: 1.15;
+  padding: 0.18rem 0.25rem;
+}
+.slot-chip .chip-slot-no { font-family: var(--mono); font-size: 0.78rem; }
+.slot-chip .chip-state { font-size: 0.72rem; }
+.slot-chip .chip-frames { font-size: 0.68rem; font-weight: 700; opacity: 0.85; }
+.slot-chip.chip-空洞 {
+  background-color: #1c1916;
+  color: #d6f25a;
+  border-color: #1c1916;
+}
+.slot-chip.chip-写入中 {
+  background-color: #d0126a;
+  color: #ffffff;
+  border-color: #d0126a;
+}
+.slot-chip.chip-已封口 {
+  background-color: #d6f25a;
+  color: #1c1916;
+  border-color: #d6f25a;
+}
+.slot-chip.chip-空 {
+  background-color: #efeae2;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+/* ---- 卡面：被停槽 / 在录槽 单列 ---- */
+.card-breakdown {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+.slot-group {
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  background: rgba(255, 255, 255, 0.55);
+}
+.slot-group h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.slot-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 0.76rem;
+  font-family: var(--mono);
+}
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.slot-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.pill-stopped {
+  background: #1c1916;
+  color: #d6f25a;
+  border: 1px solid #1c1916;
+}
+.pill-recording {
+  background: #d0126a;
+  color: #fff;
+  border: 1px solid #d0126a;
+}
+.pill-empty { font-weight: 600; }
+.ingest-last { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+
 @media (max-width: 760px) {
   .dial-wrap { grid-template-columns: 1fr; }
+  .card-breakdown { grid-template-columns: 1fr; }
+  .sentence-cell { min-width: 0; max-width: none; }
 }
